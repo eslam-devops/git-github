@@ -372,3 +372,102 @@ origin  git@github.com:eslam-devops/test.git (push)
 إزاي Git بيستخدم المفتاح الخاص والـ public key في الخلفية وقت الـ push (يعني عملية التشفير والمصادقة الكاملة بطريقة مبسطة)؟
 هتفهم فيها بالضبط إيه اللي بيحصل بين جهازك و GitHub لحظة الـ push 🔥
 
+
+
+
+تمام ✅ خليني أوضحلك كل حاجة عن **تسجيل الدخول بالـ user والباسورد** في GitHub، وليه الطريقة دي اتغيرت، وإزاي تعملها **بطريقة آمنة وحديثة** 👇
+
+---
+
+## ⚠️ أولاً: GitHub مبقاش يسمح بالباسورد العادي
+
+من **أغسطس 2021**، GitHub وقف طريقة تسجيل الدخول بـ username + password في الأوامر زي:
+
+```bash
+git push
+git pull
+```
+
+يعني لو حاولت تعمل Push بـ HTTPS وكتبت الباسورد العادي بتاع حسابك → هتطلعلك رسالة رفض زي:
+
+```
+remote: Support for password authentication was removed on August 13, 2021.
+```
+
+---
+
+## 💡 البديل الرسمي والآمن: **Personal Access Token (PAT)**
+
+هو ده اللي بيحل محل الباسورد العادي.
+فبدل ما تكتب الباسورد بتاع حسابك، بتكتب **توكن خاص بيك**.
+
+---
+
+### 🔧 الخطوات:
+
+1. ادخل على حسابك في GitHub
+   → [https://github.com/settings/tokens](https://github.com/settings/tokens)
+
+2. دوس على:
+   **Developer settings → Personal access tokens → Tokens (classic)**
+
+3. اختار:
+   **“Generate new token (classic)”**
+
+4. اديله اسم (زي: `git-cli`)
+   واختار صلاحيات مثلاً:
+
+   * ✅ `repo`
+   * ✅ `workflow`
+   * ✅ `read:org`
+
+5. دوس "Generate token"
+   وخلي بالك: GitHub هيعرضه **مرة واحدة فقط** — انسخه واحفظه في مكان آمن 🔒
+
+---
+
+## 🧠 بعد كده لما تعمل:
+
+```bash
+git push https://github.com/username/repo.git
+```
+
+هيطلب منك:
+
+```
+Username for 'https://github.com': 
+Password for 'https://github.com':
+```
+
+* هنا تكتب:
+
+  * **Username:** اسم المستخدم بتاعك في GitHub.
+  * **Password:** الـ **Personal Access Token** اللي عملته.
+
+---
+
+## 🧩 نصيحة:
+
+عشان ما تدخلهمش كل مرة:
+استخدم أمر:
+
+```bash
+git config --global credential.helper store
+```
+
+بعد أول مرة تدخل اليوزر والتوكن، Git هيحفظهم في جهازك ومش هيسألك تاني.
+
+---
+
+## 🔁 مقارنة سريعة:
+
+| الطريقة               | الأمان      | السهولة                | مدعومة حالياً |
+| --------------------- | ----------- | ---------------------- | ------------- |
+| Username + Password   | ❌ ضعيفة     | 💡 سهلة                | 🚫 لا         |
+| SSH Keys              | ✅ قوية جدًا | 🧩 تحتاج إعداد أول مرة | ✅ نعم         |
+| Personal Access Token | ✅ قوية      | 🔐 بسيطة بعد أول مرة   | ✅ نعم         |
+
+---
+
+تحب أشرحلك إزاي تعمل الـ **Personal Access Token** خطوة بخطوة بالصور من حسابك؟
+
